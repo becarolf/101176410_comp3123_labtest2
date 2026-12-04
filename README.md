@@ -74,4 +74,4 @@ API requests were tested using Postman, including successful city searches, inva
 
 ## Deployment
 
-Live application: [INSERT_VERCEL_URL](https://101176410-comp3123-labtest2.vercel.app/)
+Live application: [https://101176410-comp3123-labtest2.vercel.app]
