@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { getWeather } from "./services/weatherService";
 import SearchBar from "./components/SearchBar";
+import WeatherCard from "./components/WeatherCard";
+import WeatherDetails from "./components/WeatherDetails";
 import "./App.css";
 
 function App() {
@@ -16,9 +18,11 @@ function App() {
         setLoading(false);
       },
       error: (err) => {
-        setError(
-          err.response?.data?.message || "Unable to fetch weather data.",
-        );
+        if (err.response?.status === 404) {
+          setError("Sorry! City not found.");
+        } else {
+          setError("Unable to fetch weather data.");
+        }
         setLoading(false);
       },
     });
@@ -38,7 +42,7 @@ function App() {
 
   return (
     <main className="weather-app">
-      <h1>Weather App</h1>
+      <h1>Weather Forecast</h1>
 
       <SearchBar onSearch={handleSearch} />
 
@@ -47,12 +51,15 @@ function App() {
       {error && <p className="error-message">{error}</p>}
 
       {!loading && !error && weather && (
-        <section>
-          <h2>{weather.name}</h2>
-          <p>{Math.round(weather.main.temp)}°C</p>
-          <p>{weather.weather[0].description}</p>
-        </section>
+        <div className="weather-container">
+          <WeatherCard weather={weather} />
+          <WeatherDetails weather={weather} />
+        </div>
       )}
+
+      <footer>
+        Beatriz Ferreira - 101176410 | Powered by OpenWeatherMap API
+      </footer>
     </main>
   );
 }
