@@ -1,16 +1,77 @@
-# React + Vite
+# COMP3123 – Lab Test 2 | Beatriz Ferreira
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Weather Forecast
 
-Currently, two official plugins are available:
+A responsive weather application developed using React for COMP3123 Lab Test 2. The app retrieves real-time weather information from the OpenWeatherMap API and allows users to search for different cities.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies Used
 
-## React Compiler
+- React
+- Vite
+- JavaScript
+- Axios
+- RxJS
+- CSS
+- OpenWeatherMap API
+- Postman
+- Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Toronto as the default city
+- Dynamic city search
+- Current temperature and weather conditions
+- Minimum and maximum temperatures
+- Humidity, pressure, wind speed and visibility
+- Sunrise and sunset times
+- Latitude and longitude
+- Loading states and error handling
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## React Concepts
+
+- useState for managing application state
+- useEffect for fetching weather data
+- Props for passing data between components
+- RxJS Observables for asynchronous API requests
+- Component-based architecture
+
+## Installation and Setup
+
+1. Clone the repository.
+2. Install dependencies using `npm install`.
+3. Create a `.env.local` file in the project root.
+4. Add your OpenWeatherMap API key:
+
+   `VITE_WEATHER_API_KEY=your_api_key`
+
+5. Start the application using `npm run dev`.
+
+## API Integration
+
+The application uses the OpenWeatherMap Current Weather API.
+
+Endpoint: `https://api.openweathermap.org/data/2.5/weather`
+
+Weather temperatures are displayed in Celsius using metric units.
+
+## API Testing
+
+API requests were tested using Postman, including successful city searches, invalid cities, missing API keys, and missing city parameters.
+
+## Screenshots
+
+### Default City – Toronto
+
+![Default City](screenshots/toronto.png)
+
+### City Search
+
+![City Search](screenshots/city_search.png)
+
+### Error Handling
+
+![Error Handling Message](screenshots/error_message.png)
+
+## Deployment
+
+Live application: [INSERT_VERCEL_URL](https://101176410-comp3123-labtest2.vercel.app/)
