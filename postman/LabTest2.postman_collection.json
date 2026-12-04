@@ -1,0 +1,344 @@
+{
+  "info": {
+    "_postman_id": "8154dd94-e9b4-48de-8cf2-f82f7883ede1",
+    "name": "LabTest2",
+    "description": "Six current-weather requests for testing OpenWeatherMap. Use your existing apiKey variable and select its environment before running the requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58263220",
+    "_collection_link": "https://go.postman.co/collection/58263220-8154dd94-e9b4-48de-8cf2-f82f7883ede1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Api Key Validation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid={{apiKey}}&units=metric",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Toronto"
+            },
+            {
+              "key": "appid",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "units",
+              "value": "metric"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Toronto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid={{apiKey}}&units={{units}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Toronto"
+            },
+            {
+              "key": "appid",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "units",
+              "value": "{{units}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "São Paulo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=S%C3%A3o%20Paulo&appid={{apiKey}}&units={{units}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "S%C3%A3o%20Paulo"
+            },
+            {
+              "key": "appid",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "units",
+              "value": "{{units}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "London",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=London&appid={{apiKey}}&units={{units}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "London"
+            },
+            {
+              "key": "appid",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "units",
+              "value": "{{units}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid city",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "  pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=ThisCityDoesNotExist12345&appid={{apiKey}}&units={{units}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "ThisCityDoesNotExist12345"
+            },
+            {
+              "key": "appid",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "units",
+              "value": "{{units}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing API key",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 401\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q=Toronto&units={{units}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Toronto"
+            },
+            {
+              "key": "units",
+              "value": "{{units}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing city",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?appid={{apiKey}}&units={{units}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "appid",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "units",
+              "value": "{{units}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "units",
+      "value": "metric"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ]
+}
